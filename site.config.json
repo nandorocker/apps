@@ -4,8 +4,8 @@
   "apps": {
     "cleanmarks": {
       "browsers": {
-        "firefox": "https://github.com/nandorocker/cleanmarks/releases/tag/v1.0.0-beta.1",
-        "chrome": "https://github.com/nandorocker/cleanmarks/releases/tag/v1.0.0-beta.1",
+        "firefox": "https://github.com/nandorocker/cleanmarks/releases/tag/v1.0.0-beta.2",
+        "chrome": "https://github.com/nandorocker/cleanmarks/releases/tag/v1.0.0-beta.2",
         "safari": null
       }
     }
