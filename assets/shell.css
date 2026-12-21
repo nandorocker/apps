@@ -90,3 +90,15 @@ main:focus { outline: none; }
   .app-listing h2 { font-size: 27px; }
   .app-listing p { font-size: 15px; }
 }
+
+/* Long-form text pages (privacy policy). */
+.prose { max-width: 760px; }
+.prose h1 { font-size: clamp(36px, 6vw, 56px); max-width: none; }
+.prose .apps-intro { margin: 20px 0 8px; }
+.prose-meta { color: var(--teal); font-size: 14px; margin: 0 0 40px; }
+.prose h2 { font-size: 24px; margin: 40px 0 10px; }
+.prose p, .prose li { font-size: 18px; line-height: 1.6; }
+.prose p { margin: 0 0 14px; }
+.prose ul { padding-left: 22px; }
+.prose a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.prose code { background: var(--mint); border-radius: 6px; padding: 1px 6px; font-size: .9em; }

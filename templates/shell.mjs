@@ -23,9 +23,9 @@ export function downloads(browsers) {
   }).join('');
 }
 
-export function shell({ title, description, path, body, config, product = false }) {
+export function shell({ title, description, path, body, config, product = false, rootPath }) {
   const canonical = `${config.origin}${path}`;
-  const root = product ? '../' : './';
+  const root = rootPath ?? (product ? '../' : './');
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,8 +39,8 @@ export function shell({ title, description, path, body, config, product = false 
 <link rel="stylesheet" href="${root}assets/shell.css">${product ? '<link rel="stylesheet" href="./cleanmarks.css"><script src="./demo.js" defer></script>' : ''}
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-nav"><a class="brand" href="./">${product ? '<img src="./assets/icon128.png" alt="" width="34" height="34">Cleanmarks' : 'nan.do <span class="brand-sub">apps</span>'}</a><nav aria-label="Main navigation">${product ? '<a class="nav-detail" href="#how-it-works">How it works</a><a class="nav-detail" href="https://github.com/nandorocker/cleanmarks">GitHub</a><a class="nav-pill" href="#download">Download</a>' : '<a href="https://nan.do">About Nando</a><a class="nav-pill" href="./cleanmarks/">Cleanmarks</a>'}</nav></header>
+<header class="site-nav"><a class="brand" href="${product ? './' : root}">${product ? '<img src="./assets/icon128.png" alt="" width="34" height="34">Cleanmarks' : 'nan.do <span class="brand-sub">apps</span>'}</a><nav aria-label="Main navigation">${product ? '<a class="nav-detail" href="#how-it-works">How it works</a><a class="nav-detail" href="https://github.com/nandorocker/cleanmarks">GitHub</a><a class="nav-pill" href="#download">Download</a>' : `<a href="https://nan.do">About Nando</a><a class="nav-pill" href="${root}cleanmarks/">Cleanmarks</a>`}</nav></header>
 ${body}
-<footer class="site-footer"><nav class="footer-links" aria-label="Footer"><a href="${root}">All apps</a><a href="${root}cleanmarks/">Cleanmarks</a><a href="${root}cleanmarks/#download">Download</a><a href="https://github.com/nandorocker/cleanmarks/issues">Feedback &amp; ideas</a><a href="https://github.com/nandorocker/cleanmarks">GitHub</a></nav><div class="footer-credit">Made by <a href="https://nan.do">Nando Rossi</a> <span>© 2026</span></div><div class="footer-support"><span>Find this useful? Support me!</span><a class="coffee-link" href="https://buymeacoffee.com/nandorossi" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.5 9A2 2 0 0 1 15.52 19H8.48A2 2 0 0 1 6.5 17L5 8Z" fill="currentColor"/><path d="M5 8H4a2 2 0 0 0 0 4h1M8 8V5M12 8V5M16 8V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Buy me a coffee</a></div></footer>
+<footer class="site-footer"><nav class="footer-links" aria-label="Footer"><a href="${root}">All apps</a><a href="${root}cleanmarks/">Cleanmarks</a><a href="${root}cleanmarks/#download">Download</a><a href="https://github.com/nandorocker/cleanmarks/issues">Feedback &amp; ideas</a><a href="${root}cleanmarks/privacy/">Privacy</a><a href="https://github.com/nandorocker/cleanmarks">GitHub</a></nav><div class="footer-credit">Made by <a href="https://nan.do">Nando Rossi</a> <span>© 2026</span></div><div class="footer-support"><span>Find this useful? Support me!</span><a class="coffee-link" href="https://buymeacoffee.com/nandorossi" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.5 9A2 2 0 0 1 15.52 19H8.48A2 2 0 0 1 6.5 17L5 8Z" fill="currentColor"/><path d="M5 8H4a2 2 0 0 0 0 4h1M8 8V5M12 8V5M16 8V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Buy me a coffee</a></div></footer>
 </body></html>`;
 }

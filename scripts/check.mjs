@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'docs');
 const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
 validateConfig(config);
-const htmlFiles = ['index.html', 'cleanmarks/index.html'];
+const htmlFiles = ['index.html', 'cleanmarks/index.html', 'cleanmarks/privacy/index.html'];
 let references = 0;
 const missing = new Set();
 for (const file of htmlFiles) {
@@ -36,8 +36,10 @@ for (const file of htmlFiles) {
     }
     references++;
   }
-  assert.ok(html.includes(`href="${config.origin}/${file === 'index.html' ? '' : 'cleanmarks/'}"`), 'canonical URL');
+  assert.ok(html.includes(`href="${config.origin}/${file.replace(/index\.html$/, '')}"`), 'canonical URL');
 }
+const privacyHtml = await readFile(path.join(dist, 'cleanmarks/privacy/index.html'), 'utf8');
+for (const phrase of ['privacy policy', 'does not collect', 'Deleted Bookmarks', 'storage.local', 'Google Fonts', 'github.com/nandorocker/cleanmarks/issues']) assert.ok(privacyHtml.includes(phrase), `Privacy page missing: ${phrase}`);
 const product = await readFile(path.join(dist, 'cleanmarks/index.html'), 'utf8');
 for (const phrase of ['A fresh start for your bookmarks.', 'Actual Cleanmarks interface with example bookmarks.', 'Likely dead', 'Needs review', 'Redirected', 'Deleted Bookmarks', 'Permanent deletion', 'contact the bookmarked sites directly', 'illustrative demo, not your bookmarks', 'aria-live="polite"']) assert.ok(product.includes(phrase), `Missing required content: ${phrase}`);
 const configuredCount = Object.values(config.apps.cleanmarks.browsers).filter(Boolean).length;
@@ -55,4 +57,4 @@ if (config.customDomainEnabled) assert.equal((await readFile(path.join(dist, 'CN
 else await assert.rejects(access(path.join(dist, 'CNAME')));
 await access(path.join(dist, '.nojekyll'));
 assert.equal(missing.size, 0, `Missing local targets: ${[...missing].join(', ')}. Supply assets, rebuild, then rerun check.`);
-console.log(`Checks passed: two pages, ${references} local references, product copy, metadata, download states, config validation, demo constraints and Pages files.`);
+console.log(`Checks passed: three pages, ${references} local references, product copy, metadata, download states, config validation, demo constraints and Pages files.`);
