@@ -5,7 +5,7 @@ export function cleanmarks(config) {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy"><h1 id="hero-title">A fresh start for your bookmarks.</h1>
   <p class="hero-description">Keep the good finds. Clear out the dead ends. Cleanmarks helps you give your browser’s bookmarks a little breathing room.</p>
-   <div id="download" class="download-area"><p class="beta-note"><span aria-hidden="true">✦</span> Free beta. No account needed.</p><div class="browser-downloads">${downloads(config.apps.cleanmarks.browsers)}</div><p class="download-note">Beta builds for Firefox and Chrome install by hand for now, with steps on the release page.<br>Store listings and Safari come later.</p></div></div>
+   <div id="download" class="download-area"><p class="beta-note"><span aria-hidden="true">✦</span> Free beta. No account needed.</p><div class="browser-downloads">${downloads(config.apps.cleanmarks.browsers)}</div><p class="download-note">Firefox installs with one click. Chrome loads by hand for now, with steps on the release page.<br>Store listings and Safari come later.</p></div></div>
   <div class="demo" aria-labelledby="demo-title">
     <div class="demo-topline"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="demo-title">A little spring cleaning</span><span class="demo-spark" aria-hidden="true">✦</span></div>
     <div class="bookmark-scene" aria-hidden="true">
