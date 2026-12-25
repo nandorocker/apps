@@ -1,37 +1,48 @@
-import { downloads } from './shell.mjs';
+import { installLinks } from './shell.mjs';
 
 export function cleanmarks(config) {
   return `<main id="main" tabindex="-1" class="product-main">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy"><h1 id="hero-title">A fresh start for your bookmarks.</h1>
-  <p class="hero-description">Keep the good finds. Clear out the dead ends. Cleanmarks helps you give your browser’s bookmarks a little breathing room.</p>
-   <div id="download" class="download-area"><p class="beta-note"><span aria-hidden="true">✦</span> Free beta. No account needed.</p><div class="browser-downloads">${downloads(config.apps.cleanmarks.browsers)}</div><p class="download-note">Firefox installs with one click. Chrome loads by hand for now, with steps on the release page.<br>Store listings and Safari come later.</p></div></div>
-  <div class="demo" aria-labelledby="demo-title">
-    <div class="demo-topline"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="demo-title">A little spring cleaning</span><span class="demo-spark" aria-hidden="true">✦</span></div>
-    <div class="bookmark-scene" aria-hidden="true">
-      <div class="folder-back"><span>My good finds</span><span class="folder-face">◡</span></div>
-      <div class="bookmark bookmark-good first"><span class="site-badge mint">✳</span><span>A very good recipe<small>Worth keeping</small></span><span class="keep-check">✓</span></div>
-      <div class="bookmark bookmark-dead second"><span class="site-badge coral">?</span><span>That page from 2012<small>Likely dead · selected for cleanup</small></span><span>×</span></div>
-      <div class="bookmark bookmark-good third"><span class="site-badge lavender">✿</span><span>Weekend inspiration<small>A keeper</small></span><span class="keep-check">✓</span></div>
-      <div class="bookmark bookmark-dead fourth"><span class="site-badge cream">!</span><span>Where did this go?<small>Likely dead · selected for cleanup</small></span><span>×</span></div>
-      <div class="celebration"><span>✓</span> Room for new favorites.</div>
-    </div>
-    <div class="demo-controls"><button type="button" id="tidy-button" hidden>Try a little tidy-up <span aria-hidden="true">✦</span></button><p id="demo-status" role="status" aria-live="polite" aria-atomic="true">Two keepers. Two dead ends. A fresh start waiting.</p></div>
-    <p class="demo-caption">An illustrative demo, not your bookmarks. Selected dead ends move to Deleted Bookmarks.</p>
-  </div>
+  <div class="hero-copy">
+<h1 id="hero-title">Keep the gems.<br>Lose the<br><em>dead ends.<svg viewBox="0 0 400 32" aria-hidden="true"><path d="M5 24 Q165 -7 394 14 Q256 9 190 27"/></svg></em></h1>
+<p class="hero-description">Ten years of “I’ll read this later.” Cleanmarks finds broken bookmarks so you don’t have to open a thousand tabs.</p>
+<div id="download">
+${installLinks(config.apps.cleanmarks.browsers)}
+</div>
+<details id="instructions"><summary>Free beta · How to install</summary>
+<p><b>Firefox</b> — Open the signed XPI in Firefox and click Add.</p>
+<p><b>Chrome</b> — Unzip the download. Open <code>chrome://extensions</code>, enable Developer mode, click Load unpacked and choose the unzipped folder.</p>
+<p>Back up your bookmarks before cleanup. <a href="https://github.com/nandorocker/cleanmarks/releases">Updates are manual.</a></p></details>
+</div>
+<figure class="archive" aria-label="Example scan found 288 dead bookmarks.">
+<div class="tab">Saved for later</div>
+<div class="perch"><svg class="pal" viewBox="0 0 110 105" aria-hidden="true">
+<path d="M22 99V17Q22 6 33 6H76Q88 6 88 17V99L55 78Z" fill="#aaa4ff" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor"><ellipse cx="44" cy="36" rx="3" ry="6"/><ellipse cx="65" cy="36" rx="3" ry="6"/></g>
+<path d="M46 49Q55 62 64 49" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/><path class="arms" d="M22 48Q6 48 4 28M88 48Q104 48 106 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg></div>
+<div class="paper">
+<div class="field" aria-hidden="true">
+<canvas width="960" height="680"></canvas>
+<div class="callout" hidden><b></b><span></span></div>
+<div class="totals"><span><b>288</b> dead bookmarks</span></div>
+</div>
+<p id="phase">Years of bookmarks…</p>
+</div>
+</figure>
 </section>
+<div class="ribbon" aria-hidden="true"><div>✦ Read later　 ✿ Recipes　 ✳ Inspiration　 ✦ Old portfolio　 ✿ Japan trip　 ✳ Useful stuff　 ✦ Read later　 ✿ Recipes　 ✳ Inspiration　 ✦ Old portfolio　 ✿ Japan trip　 ✳ Useful stuff</div></div>
 <section id="how-it-works" class="feature-section" aria-labelledby="feature-title">
-   <div class="feature-copy"><span class="little-bookmark" aria-hidden="true"><img src="./assets/bookmark.svg" alt="" width="32" height="40"></span><h2 id="feature-title">Less clutter.<br>More “glad I saved that.”</h2><p>You collected those links for a reason. Find out what still works, then decide what stays.</p>
-  <div class="benefit"><h3>Start with one folder.</h3><p>Choose the bookmark folders you want to check. No need to tackle everything at once.</p></div>
-   <div class="benefit"><h3>See what needs a second look.</h3><p>Spot broken links, pages that have moved, and sites that need another look. Automated checks can be wrong, so you make the call.</p></div>
-  <div class="benefit"><h3>You choose. Then tidy.</h3><p>Review and select results before cleanup. By default, they move to a Deleted Bookmarks folder. Permanent deletion is optional.</p></div></div>
-   <figure class="app-figure"><div class="screenshot-wrap"><img src="./assets/screenshot.png" alt="Cleanmarks browser extension showing a bookmark check and grouped results" width="380" height="640" loading="lazy"></div><figcaption>Actual Cleanmarks interface with example bookmarks.</figcaption></figure>
+   <div class="stage"><div class="feature-copy"><div class="intro"><span class="little-bookmark" aria-hidden="true"><img src="./assets/bookmark.svg" alt="" width="32" height="40"></span><h2 id="feature-title">Less clutter.<br>More “glad I saved that.”</h2><p>You saved those pages for a reason. Find out what still works, then decide what stays.</p></div>
+  <div class="benefit"><h3>Pick a folder.</h3><p>Check one folder or your whole collection.</p></div>
+   <div class="benefit"><h3>Meet the suspects.</h3><p>See which bookmarks no longer work and which pages have moved.</p></div>
+  <div class="benefit"><h3>Keep the last word.</h3><p>Only your picks move to Deleted Bookmarks. Permanent deletion is optional.</p></div></div>
+   <figure class="app-figure"><div class="screenshot-wrap"><div class="screen"><img src="./assets/screenshot.png" alt="Cleanmarks browser extension showing a bookmark check and grouped results" width="380" height="640" loading="lazy"></div></div><figcaption>Actual Cleanmarks interface with example bookmarks.</figcaption></figure></div>
 </section>
-<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">A few things worth keeping in mind.</h2><div class="faq-questions">
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Good questions.</h2><div class="faq-questions">
 <details><summary>Will it delete anything automatically?</summary><p>No. You review and select results before cleanup. The default moves selected bookmarks to a Deleted Bookmarks folder; permanent deletion is an option you choose.</p></details>
-<details><summary>Where do my bookmarks go during a check?</summary><p>There’s no Cleanmarks account or backend. Checks contact the bookmarked sites directly to see how they respond. Those sites receive network requests, just as they do when a link is visited.</p></details>
+<details><summary>Where do my bookmarks go during a check?</summary><p>There’s no Cleanmarks account or backend. Checks contact the bookmarked sites directly to see how they respond. Those sites receive network requests, just as they do when you open a bookmark.</p></details>
 <details><summary>Does “Likely dead” mean gone for good?</summary><p>Not always. A site might block automated requests, be temporarily unavailable, or need a login. Check anything important yourself before removing it.</p></details>
-<details><summary>What do the result labels mean?</summary><p>Likely dead means a page reported it was missing. Needs review means the check wasn’t conclusive. Redirected means the link led somewhere else. You decide which bookmarks to keep.</p></details>
+<details><summary>What do the result labels mean?</summary><p>Likely dead means a page reported it was missing. Needs review means the check wasn’t conclusive. Redirected means the bookmark opened a different page. You decide which bookmarks to keep.</p></details>
 </div></section>
 <aside class="author-box" aria-label="Meet the developer"><img src="../assets/nando-avatar.png" width="104" height="104" alt="Nando Rossi" loading="lazy"><div><h2>A little app, made by a real person.</h2><p>I’m <a href="https://nan.do">Nando Rossi</a>, the developer behind Cleanmarks. If you get stuck or have an idea, <a href="https://github.com/nandorocker/cleanmarks/issues">open an issue</a>. I’d love to hear how it fits your browsing.</p></div></aside>
 </main>`;

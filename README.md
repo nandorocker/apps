@@ -24,17 +24,17 @@ The icon and screenshot use Cleanmarks source at `ff76b946ce424349124fec324eac00
 
 The Firefox Browser, Google Chrome and Safari SVG marks are from [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0), stored locally under `cleanmarks/assets/`. The coffee button reuses OCP's artwork and exact button styling, including Work Sans 800.
 
-The build tolerates missing assets while copy is in progress; checks intentionally fail for missing local references. Checks also verify fragments, canonical URLs, required copy, disabled/enabled downloads, rejected unsafe configuration, reduced-motion CSS and Pages files. They are static assertions, not a substitute for visual/browser accessibility testing. Test at 320px and desktop, with keyboard navigation, JavaScript disabled, reduced motion, and the demo’s cleanup/replay states.
+The build tolerates missing assets while copy is in progress; checks intentionally fail for missing local references. Checks also verify fragments, canonical URLs, required copy, download links, rejected unsafe configuration, reduced-motion CSS and Pages files. They are static assertions, not a substitute for visual/browser accessibility testing. Test at 320px and desktop, with keyboard navigation, JavaScript disabled, reduced motion, and the hero animation and scroll walkthrough (including reduced motion, where both hold a still frame).
 
 ## Download links
 
-Edit `site.config.json`. Each browser value is `null` until its release is available. Null renders a native disabled button with finished styling and an accessible “not available yet” label; it has no link. The launch note below explains store availability. An HTTPS URL renders a normal download anchor at build time, without JavaScript:
+Edit `site.config.json`. Each browser value is `null` until its release is available. Null browsers are left out of the page. An HTTPS URL renders an install link at build time, without JavaScript. The “How to install” note in `templates/cleanmarks.mjs` describes the Firefox and Chrome steps:
 
 ```json
 "firefox": "https://addons.mozilla.org/firefox/addon/your-published-listing/"
 ```
 
-Use the actual published listing, not that example. Rebuild after changes. Configuring a URL enables its download; update the short launch-order note in `templates/cleanmarks.mjs` once all browsers ship. `origin` must be a full HTTPS origin without a path or trailing slash; it controls canonicals, social metadata and CNAME.
+Use the actual published listing, not that example. Rebuild after changes. Configuring a URL adds its install link; update the install note in `templates/cleanmarks.mjs` when a browser ships. `origin` must be a full HTTPS origin without a path or trailing slash; it controls canonicals, social metadata and CNAME.
 
 ## Future apps
 
@@ -43,7 +43,7 @@ Use the actual published listing, not that example. Rebuild after changes. Confi
 - Put each app’s specific CSS, progressive enhancement and supplied images under its slug directory. Product pages do not need client-side rendering.
 - Add the app to the root listing and static checks. Do not copy Cleanmarks’ illustration or palette to every app.
 
-The cleanup vignette uses example links only. It never reads browser bookmarks or makes network calls. All product content and download states work without JavaScript; only the demo action is progressively revealed. Animation runs only on interaction, respects reduced motion, and can be replayed.
+The hero animation (`cleanmarks/archive.js`) draws example links on a canvas. It never reads browser bookmarks or makes network calls, and it pauses off-screen and in hidden tabs. All product content and install links work without JavaScript. With reduced motion it shows a still frame, and the scroll walkthrough is disabled.
 
 ## GitHub Pages
 
